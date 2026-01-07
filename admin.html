@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VidaPlus SGHSS — Administrador</title>
+<link rel="stylesheet" href="style-admin.css">
+</head>
+<body onload="checkAccess('admin')">
+
+<header>
+  <h1>Administrador — VidaPlus</h1>
+</header>
+
+<main>
+  <div class="container">
+
+    <!-- Gerenciar Usuários -->
+    <div class="card">
+      <h2>Usuários</h2>
+      <button onclick="seedDemoAndRefresh()">Carregar Dados Demo</button>
+      <h3>Adicionar Usuário</h3>
+      <input type="text" id="newUserName" placeholder="Nome">
+      <input type="email" id="newUserEmail" placeholder="Email">
+      <input type="password" id="newUserPass" placeholder="Senha">
+      <select id="newUserRole">
+        <option value="paciente">Paciente</option>
+        <option value="medico">Médico</option>
+      </select>
+      <button onclick="adicionarUsuario()">Adicionar</button>
+      <div id="listaUsuarios"></div>
+    </div>
+
+    <!-- Gerenciar Internações -->
+    <div class="card">
+      <h2>Internações</h2>
+      <label for="pacienteInternacao">Paciente:</label>
+      <input type="text" id="pacienteInternacao" placeholder="Email do paciente">
+      <div class="actions">
+        <button onclick="internarPaciente()">Internar</button>
+        <button class="secondary" onclick="altaPaciente()">Dar Alta</button>
+      </div>
+      <div id="listaInternacoes"></div>
+    </div>
+
+    <!-- Relatórios -->
+    <div class="card">
+      <h2>Relatórios</h2>
+      <div id="relatorios"></div>
+    </div>
+
+    <!-- Prontuários -->
+    <div class="card">
+      <h2>Prontuários</h2>
+      <button onclick="adminVerTodosProntuarios()">Ver todos</button>
+      <div id="historicoDetalhes"></div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <small>&copy; VidaPlus 2025</small>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

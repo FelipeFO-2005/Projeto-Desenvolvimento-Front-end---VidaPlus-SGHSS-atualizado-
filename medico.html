@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VidaPlus SGHSS — Médico</title>
+<link rel="stylesheet" href="style-medico.css">
+</head>
+<body onload="checkAccess('medico')">
+
+<header>
+  <h1>Médico — VidaPlus</h1>
+</header>
+
+<main>
+  <div class="container">
+
+    <!-- Agenda -->
+    <div class="card">
+      <h2>Agenda e Solicitações</h2>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Paciente</th>
+            <th>Data/Hora</th>
+            <th>Tipo</th>
+            <th>Status</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="agendaMedico"></tbody>
+      </table>
+    </div>
+
+    <!-- Teleconsulta -->
+    <div class="card">
+      <h2>Teleconsulta</h2>
+      <select id="pacienteSelect"></select>
+      <button onclick="startTeleconsultaMedico()">Iniciar Teleconsulta</button>
+      <div id="teleMedicoArea" class="hidden">
+        <video id="videoMedico" autoplay muted playsinline></video>
+        <textarea id="teleProntuarioMedico" placeholder="Escreva o prontuário aqui..."></textarea>
+        <div class="actions">
+          <button onclick="salvarProntuarioMedico()">Salvar Prontuário</button>
+        </div>
+        <div id="chatMessagesMedico"></div>
+        <input id="chatInputMedico" placeholder="Digite sua mensagem">
+        <button onclick="sendMessageMedico()">Enviar</button>
+        <button onclick="endTeleconsultaMedico()">Encerrar Teleconsulta</button>
+      </div>
+    </div>
+
+    <!-- Histórico do Paciente -->
+    <div class="card" style="grid-column: span 2;">
+      <h2>Histórico do Paciente</h2>
+      <select id="historicoPaciente" onchange="verHistoricoPaciente()"></select>
+      <div id="historicoDetalhes"></div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <small>&copy; VidaPlus 2025</small>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

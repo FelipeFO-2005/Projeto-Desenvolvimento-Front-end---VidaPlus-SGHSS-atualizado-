@@ -1,0 +1,166 @@
+body {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  margin: 0;
+  background: #f6f8fb;
+  color: #1f2937;
+}
+
+header {
+  background: #0056b3;
+  color: white;
+  padding: 1rem;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+main {
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 6px 18px rgba(15,23,42,0.08);
+}
+
+.card h2 {
+  margin-top: 0;
+  color: #0056b3;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.75rem;
+}
+
+.table th, .table td {
+  padding: 0.6rem;
+  border: 1px solid #eef2f7;
+  text-align: left;
+}
+
+.table th {
+  background: #0056b3;
+  color: white;
+  font-weight: 600;
+  text-align: center;
+}
+
+.actions button {
+  margin-right: 0.5rem;
+  margin-top: 0.3rem;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.actions button.recusar { background:#f87171; color:white; }
+.actions button.remover { background:#34d399; color:white; }
+
+#teleMedicoArea {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+#teleMedicoArea video {
+  border-radius: 12px;
+  max-width: 100%;
+  background: #000;
+}
+
+#teleMedicoArea textarea {
+  width: 100%;
+  padding: 0.5rem;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  min-height: 80px;
+  resize: none;
+}
+
+#teleMedicoArea input {
+  padding: 0.5rem;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+}
+
+#teleMedicoArea button {
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  background: #0056b3;
+  color: white;
+  font-weight: 600;
+}
+
+#historicoDetalhes {
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  border-radius: 10px;
+  background: #f3f4f6;
+  min-height: 80px;
+}
+
+select, input, button, textarea {
+  font-family: inherit;
+}
+
+/* ================= Prontuário ================= */
+#prontuarioPacienteSelect {
+  width: 100%;
+  padding: 0.5rem;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  margin-bottom: 0.5rem;
+}
+
+#prontuarioTexto {
+  width: 100%;
+  min-height: 100px;
+  padding: 0.75rem;
+  border-radius: 12px;
+  border: 1px solid #d1d5db;
+  resize: vertical;
+  margin-bottom: 0.5rem;
+}
+
+#prontuarioHistorico {
+  margin-top: 0.5rem;
+  padding: 0.75rem;
+  border-radius: 12px;
+  background: #f3f4f6;
+  min-height: 80px;
+  overflow-y: auto;
+  border: 1px solid #e5e7eb;
+}
+
+.card .actions button {
+  background: #0056b3;
+  color: white;
+}
+
+.card .actions button.remover {
+  background: #f87171;
+}

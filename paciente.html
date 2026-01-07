@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VidaPlus SGHSS — Paciente</title>
+<link rel="stylesheet" href="style-paciente.css">
+</head>
+<body onload="checkAccess('paciente')">
+
+<header>
+  <h1>Paciente — VidaPlus</h1>
+</header>
+
+<main>
+  <div class="container">
+
+    <!-- Agendar Consulta -->
+    <div class="card">
+      <h2>Agendar Consulta</h2>
+      <form onsubmit="marcarConsulta(); return false;">
+        <label for="consultaMedico">Médico</label>
+        <select id="consultaMedico" required></select>
+
+        <label for="consultaDate">Data e hora</label>
+        <input id="consultaDate" type="datetime-local" required />
+
+        <label for="consultaReason">Motivo</label>
+        <input id="consultaReason" type="text" />
+
+        <div class="actions">
+          <button type="submit">Agendar</button>
+          <button type="button" class="secondary" onclick="logout()">Sair</button>
+        </div>
+      </form>
+
+      <h3>Minhas consultas</h3>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Médico</th>
+            <th>Data</th>
+            <th>Motivo</th>
+            <th>Status</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="historicoConsultas"></tbody>
+      </table>
+    </div>
+
+    <!-- Teleconsulta -->
+    <div class="card">
+      <h2>Teleconsulta</h2>
+      <select id="teleMedicoSelect"></select>
+      <div class="actions">
+        <button onclick="startTeleconsulta()">Iniciar Teleconsulta</button>
+        <button onclick="joinExistingSession()" class="secondary">Entrar em sessão existente</button>
+      </div>
+
+      <div id="teleconsultaArea" class="hidden">
+        <h3>Consultando: <span id="medicoNome">—</span></h3>
+        <video id="videoPaciente" autoplay muted playsinline></video>
+
+        <div id="chatMessages"></div>
+
+        <input id="chatInput" placeholder="Digite sua mensagem">
+        <button onclick="sendMessage()">Enviar</button>
+
+        <label for="teleProntuario">Anotações</label>
+        <textarea id="teleProntuario"></textarea>
+
+        <div class="actions">
+          <button onclick="endTeleconsulta()">Encerrar Teleconsulta</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <small>&copy; VidaPlus 2025</small>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

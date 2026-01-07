@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VidaPlus SGHSS - Login</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+  <h1>VidaPlus SGHSS</h1>
+  
+  <div class="login-box">
+    <h2>Login</h2>
+    <input id="loginEmail" type="email" placeholder="E-mail">
+    <input id="loginPass" type="password" placeholder="Senha">
+    <button onclick="login()">Entrar</button>
+    <p>Use os emails demo:</p>
+    <ul>
+      <li>Paciente: joao@demo.com / 1234</li>
+      <li>Médico: ana@demo.com / 1234</li>
+      <li>Admin: admin@vida.com / admin</li>
+    </ul>
+    <button onclick="toggleRegister()">Cadastrar</button>
+  </div>
+  
+  <div id="register" class="login-box hidden">
+    <h2>Cadastro</h2>
+    <input id="newUser" type="text" placeholder="Nome completo">
+    <input id="newEmail" type="email" placeholder="E-mail">
+    <input id="newPass" type="password" placeholder="Senha">
+    <select id="role">
+      <option value="paciente">Paciente</option>
+      <option value="medico">Médico</option>
+      <option value="admin">Administrador</option>
+    </select>
+    <button onclick="register()">Cadastrar</button>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
